@@ -1,34 +1,59 @@
-![PPT Image Hybrid Rebuild](cover.png)
+![An editable departure time beside a print of Xuanwu Lake](plates/cover.jpg)
 
-[简体中文](../README.md) · [Object counts](../examples/object-structure.json) · [Agent instructions (ZH)](../SKILL.md)
+[简体中文](../README.md) · [Download the practice deck](https://raw.githubusercontent.com/yewanstar/ppt-image-hybrid-rebuild/main/examples/nanjing.pptx) · [Reference image](../examples/reference.jpg) · [Lake illustration](../examples/nanjing-print.png) · [SKILL.md](../SKILL.md)
 
 # Rebuild a slide for its next edit
 
-Use a reference image to rebuild a slide as an editable PPTX. Your agent recreates labels, numbers and process steps as native objects while keeping detailed illustrations intact. Try renaming a step and moving it to see how well the slide holds up.
+“Can we leave ten minutes earlier tomorrow?”
 
-![A reconstructed process slide with figures on both sides](../examples/images/用户端_还原预览.png)
+I want to click **17:15**, type a new time and leave the sailboat and its reflection exactly where they are. That’s the idea behind **PPT Image Hybrid Rebuild**, an agent skill that turns a reference image into an editable slide.
 
-The reconstructed slide contained **71 shapes with text and 27 picture objects**. The [original count](../examples/object-structure.json) describes the file structure. The source deck is private, so the example includes a preview and an editing checklist.
+## Try the edit
 
-## Try one slide
+Duplicate the first slide in the [practice deck](https://raw.githubusercontent.com/yewanstar/ppt-image-hybrid-rebuild/main/examples/nanjing.pptx). Change the orange departure time to **17:05**. Keep the same 50-minute window for the return trip. What goes in the bottom left corner?
 
-For Codex, run this in your project with [Skills CLI](https://github.com/vercel-labs/skills) (Node.js 22.20+). Other agents can read [SKILL.md](../SKILL.md) from a full checkout.
+<details>
+<summary>Check your answer against the second slide</summary>
+
+![Departure changes from 17:15 to 17:05. Arrival changes from 18:05 to 17:55.](plates/ten-minutes.jpg)
+
+The arrival time is **17:55**. Move the orange time aside to see the plain paper color underneath.
+
+</details>
+
+## Choose what moves together
+
+![Exploded view of eight text boxes, two rules and one illustration](plates/layers.jpg)
+
+Open the Selection Pane. Look for 出发时刻 (departure), 到达时刻 (arrival) and 湖景插画 (lake illustration).
+
+- **Eight text boxes** keep the times independent of the station names.
+- **Two thin rectangles** mark the header and footer. Drag a side handle to adjust their width.
+- **One picture** holds the entire landscape. Replace it in a single operation.
+
+## Start with a flat image
+
+![A 1920 by 1080 reference with an 840-pixel text column and a square illustration](plates/outline.jpg)
+
+On the [1920 × 1080 reference](../examples/reference.jpg), measure a 1080-pixel square from the right. That leaves 840 pixels for type. Set a guide at **43.75%** of the slide width, place the [original illustration](../examples/nanjing-print.png) on the right and rebuild the type on a solid background. If you have just the reference, the square gives you the crop.
+
+## Rebuild your own slide
+
+Install with [Skills CLI](https://github.com/vercel-labs/skills) in a Codex project (Node.js 22.20+). Other agents with image input and PPTX authoring tools can read [SKILL.md](../SKILL.md) from a local checkout.
 
 ```sh
 npx skills add yewanstar/ppt-image-hybrid-rebuild -a codex
 ```
 
-Attach a reference image and any required template to an agent that can view images and write PPTX files.
+> Use $ppt-image-hybrid-rebuild to rebuild this image as a 16:9 slide. Give each time and station name a separate text box. Keep the illustration intact. Use native shapes for the rules. Name the objects by function. Save a new deck, duplicate the slide and move both times ten minutes earlier. Check the layout in WPS.
 
-> Use $ppt-image-hybrid-rebuild to recreate this slide. Make titles, numbers, process steps and arrows individually editable. Preserve the illustrations. Save a new file. On a copy, change one label and move a node, then report which edits and layout checks you actually verified.
+## Now try a process diagram
 
-## What to inspect
+![The second step of a process diagram, with the title selected](plates/process.jpg)
 
-- Replace a title with a longer one. Look for clipping and old lettering left in the background.
-- Move a node. Check the arrow endpoints and the neighboring labels.
-- If the chart data must change, specify that before reconstruction and test a data point.
+On a diagram of your own, expand **进度查询** (Progress) to **申请进度查询** (Application progress). Then nudge the whole step. Check the fit of the longer title, the position of the step number and the ends of both arrows.
 
-The [editing guide](../references/editable-boundary.md), [QA checklist](../references/qa-checklist.md), [worked example](../examples/README.md) and [environment notes](../PORTABILITY.md) are in Chinese. The workflow uses WPS on a copy for native layout checks. If WPS is unavailable, report that step as unverified. For raw product notes, start with [Client PPT Workflow](https://github.com/yewanstar/client-ppt-workflow).
+[Full process example](../examples/README.md#给流程图换个标题) · [Object counts](../examples/object-structure.json) · [Editing guide](../references/editable-boundary.md) · [Setup](../PORTABILITY.md) · [Image credits](../examples/ASSETS.md) · [The original Nanjing itinerary](https://github.com/yewanstar/travel-site-kit/blob/main/docs/english.md)
 
 ---
 

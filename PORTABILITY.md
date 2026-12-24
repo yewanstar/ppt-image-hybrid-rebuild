@@ -1,9 +1,9 @@
-# 公开分享版
+# 用什么打开和制作
 
-本仓库是个人整理或改造的 `ppt-image-hybrid-rebuild` 分享版，保留通用流程、必要脚本和经筛选的案例。
+[回到教程](README.md) · [下载练习稿](https://raw.githubusercontent.com/yewanstar/ppt-image-hybrid-rebuild/main/examples/nanjing.pptx)
 
-公司及客户名称、私人目录、原项目链接和专属素材库已从分享副本中移除或泛化。本机自用原文件保持原样。图片和案例的性质在[案例说明](examples/README.md)中分别标注。
+**跟着练习**　用 WPS 演示或 PowerPoint 打开 PPTX。文稿使用苹方（PingFang SC）。在其他系统上，可将字体统一替换为本机中文黑体，重点看大号时间和页脚的间距。
 
-文中的 `<PROJECT_DIR>`、`<SKILL_DIR>` 等是使用者自行替换的路径。需要文档、模板、Figma目标文件、Office应用或既有工程时，由使用者提供；工具连接和账号不随Skill携带。
+**自己做一页**　把整个仓库交给能看图、读写文件和制作 PPTX 的助手，从 [SKILL.md](SKILL.md) 开始。准备参考图、可用的原始插画，以及希望沿用的模板。说明里的 `<PROJECT_DIR>` 指工作目录，`<SKILL_DIR>` 指这套 Skill 所在目录。
 
-若当前环境缺少必要能力，完成能独立完成的部分，并明确未完成步骤；不得把静态检查当成原生版面验收。
+**检查成品**　先核对对象名称和文字，再用 WPS 打开副本，检查实际断行、图片边缘和连接线。原生版式检查需要可用的 WPS 环境。把已完成的项目和仍需核对的页面写进交付说明，方便接手的人继续检查。

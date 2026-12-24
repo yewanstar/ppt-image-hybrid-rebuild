@@ -1,5 +1,5 @@
 interface:
-  display_name: "PPT高保真混合还原"
-  short_description: "依据参考图或成熟成品，灵活组合可编辑结构与原图素材，高效还原PPT"
+  display_name: "PPT 图片还原"
+  short_description: "把截图还原成可编辑 PPT，单独修改文字和数字，整幅替换插画"
   brand_color: "#C60000"
   default_prompt: "使用 $ppt-image-hybrid-rebuild 依据参考图或成熟PPT高保真还原，保留所需编辑能力并完成视觉核对。"

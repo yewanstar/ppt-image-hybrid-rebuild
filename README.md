@@ -1,54 +1,65 @@
-![PPT 还原 · PPT Image Hybrid Rebuild](docs/cover.png)
+![玄武湖返程手记。选中出发时刻，右侧湖景插画保持完整](docs/plates/cover.jpg)
 
-[English](docs/english.md) · [案例](examples/README.md) · [编辑范围](references/editable-boundary.md) · [上手](#开始使用) · [SKILL.md](SKILL.md)
+[English](docs/english.md) · [下载练习稿](https://raw.githubusercontent.com/yewanstar/ppt-image-hybrid-rebuild/main/examples/nanjing.pptx) · [题图](examples/reference.jpg) · [插画](examples/nanjing-print.png)
 
-# 把截图变成可编辑 PPT
+# 从截图到可编辑 PPT
 
-给助手一张参考图，告诉它下次还要改哪些地方。它会把标题、数字、流程节点和箭头重建成可编辑的 PPT 对象，保留复杂插画，另存为 PPTX。
+“明天提前十分钟走，帮我改下这页。”
 
-拿到文件后，试着**改个标题**，看看底下会不会露出旧字。再**挪个节点**，看看箭头还指不指得准。
+我想点中 **17:15** 就能改字，让松针、落日和帆船都留在原位。做 **PPT Image Hybrid Rebuild** 这套 Skill 时，我按下一次改稿的需要拆图。文字和线条用 PPT 原生对象，湖景保留整幅插画。
 
-![业务流程页还原预览，文字、流程模块和两侧人物插画共存](examples/images/用户端_还原预览.png)
+## 先试着改两个时间
 
-[放大看原图](examples/images/用户端_还原预览.png) · [查看对象统计](examples/object-structure.json)
+打开[两页练习稿](https://raw.githubusercontent.com/yewanstar/ppt-image-hybrid-rebuild/main/examples/nanjing.pptx)，复制第一页。选中橙色的「出发时刻」，把 **17:15** 改成 **17:05**。返程仍留 50 分钟，左下角的「到达时刻」该改成几点？
 
-这页历史还原稿里有 **71 个含文字的形状、27 个图片对象**。标题和步骤名称可以修改，两侧人物插画保留为图片。公开版附[拆解思路](examples/README.md)和原稿静态统计，不含原项目 PPT。
+<details>
+<summary>展开答案，放大看两页的变化</summary>
 
-## 哪些地方可以改
+答案是 **17:55**，也可以翻到原稿第二页核对。两个时间各有一个文本框。把橙色数字拖到旁边，原来的位置会露出干净的纸色。
 
-| 下次要做的修改 | 这次怎么做 | 怎么验 |
-| --- | --- | --- |
-| 改标题、金额或编号 | 清掉底图上的原字，重建文本框 | 换一个更长的词，看有无重影和截断 |
-| 调整流程顺序 | 把节点、容器和关键箭头分开重建 | 在副本上移动一个节点，检查箭头端点 |
-| 替换人物插画 | 保留完整轮廓和阴影，单独放置 | 移开图片，看边缘有无残字和白块 |
-| 更新图表数据 | 明确要求数据可编辑，重建图表 | 改一个数据点，核对标签和图形 |
+![WPS 导出的两页局部对照。出发从 17:15 改到 17:05，到达从 18:05 改到 17:55](docs/plates/ten-minutes.jpg)
 
-## 开始使用
+</details>
 
-在 Codex 项目目录里运行下面的 [Skills CLI](https://github.com/vercel-labs/skills) 命令（Node.js 22.20+）。其他助手可以直接读完整仓库里的 [SKILL.md](SKILL.md)，再按示例描述任务。制作时需要助手能看图、能写入 PPTX 文件。
+## 我把这页拆成了什么？
+
+![对象分解示意。8 个文本框、2 条分隔线和 1 张完整的湖景插画](docs/plates/layers.jpg)
+
+在选择窗格里找「出发时刻」「到达时刻」和「湖景插画」，可以逐个隐藏、移动或替换。
+
+- **文字按修改动作拆。** 时间和站名分开，换上更长的站名时，可以单独调宽站名框。
+- **两条线定住版面。** 标题上方和到达时间上方各放一个细矩形。换字以后，页眉和页脚仍沿着原来的边线排齐。
+- **插画保留整幅。** 松枝压着落日，倒影连着水面。这些细节一起移动，换图时也只选一次。
+
+## 只有一张题图，怎么开始？
+
+![1920 × 1080 题图的拆分位置。左边 840 像素排字，右边 1080 像素保留方形插画](docs/plates/outline.jpg)
+
+打开[原尺寸题图](examples/reference.jpg)，从右边量出一个 **1080 × 1080** 的正方形。左边剩下 840 像素，正好放文字。在 16∶9 幻灯片上，把分界线放在页宽的 **43.75%** 处，右侧插画贴齐上下边缘。
+
+手边有[独立插画](examples/nanjing-print.png)就直接放进去。只有题图时，从右侧取这块正方形。左边用纯色背景重新排字，标题、出发时刻和到达时刻共用左侧的视觉对齐线。
+
+## 用自己的参考图试一次
+
+在 Codex 项目里用 [Skills CLI](https://github.com/vercel-labs/skills) 安装（Node.js 22.20+）。也可以让能看图、写入 PPTX 的助手直接读仓库里的 [SKILL.md](SKILL.md)。
 
 ```sh
 npx skills add yewanstar/ppt-image-hybrid-rebuild -a codex
 ```
 
-附上一张参考图。如果有需要保留的模板，请一并提供。
+附上题图和手边的素材，把下一次要改的地方说清楚。
 
-```text
-请使用 $ppt-image-hybrid-rebuild
-把这张图还原为一页可编辑 PPT。
-标题、数字、节点和箭头需要分别可改。
-保留复杂插画，不铺整页截图。
-请另存新稿，在副本上改标题、移节点。
-交付时说明实际能改的范围，以及做过哪些检查。
-```
+> 用 $ppt-image-hybrid-rebuild 把这张图还原为一页 16∶9 的 PPT。时间和站名分别做成文本框，湖景用一张独立图片，分隔线用原生形状。在选择窗格里按用途命名。另存一份练习稿，再复制一页，把出发和到达时间各提前十分钟。用 WPS 查看两页，核对数字、断行和图文接缝。
 
-## 拿到文件后
+## 换成一张业务流程图
 
-先在副本中改字、移节点，再对照参考图检查断行、箭头方向和图片接缝。需要精确匹配字体时，请提供原字体。本流程用 WPS 打开副本做原生版式验收。缺少 WPS 时，交付说明会标明这一步尚未完成。
+![业务流程页局部。选中第二步的进度查询，观察两侧箭头](docs/plates/process.jpg)
 
-[案例拆解](examples/README.md) · [构建方法](references/rebuild-workflow.md) · [验收清单](references/qa-checklist.md) · [环境说明](PORTABILITY.md)
+流程图多了一种改法。把「进度查询」改成「申请进度查询」，看看字框够不够宽。再微调第二步整组的位置，检查编号有没有跟着走，两边的箭头还对不对得齐。
 
-手里只有产品材料，尚未确定每页讲什么？从[客户汇报工作流](https://github.com/yewanstar/client-ppt-workflow)开始。
+[看完整业务页和拆解步骤](examples/README.md#给流程图换个标题) · [对象如何分组](references/editable-boundary.md) · [还原方法](references/rebuild-workflow.md) · [验收清单](references/qa-checklist.md)
+
+本例的时间取自[南京两日路书](https://github.com/yewanstar/travel-site-kit)。[练习素材说明](examples/ASSETS.md) · [运行环境](PORTABILITY.md) · [从产品材料开始做汇报](https://github.com/yewanstar/client-ppt-workflow)
 
 ---
 
