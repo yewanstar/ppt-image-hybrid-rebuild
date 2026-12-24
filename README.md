@@ -1,14 +1,40 @@
-![玄武湖返程手记。选中出发时刻，右侧湖景插画保持完整](docs/plates/cover.jpg)
+[![玄武湖原稿，选中需要修改的出发时间](docs/plates/cover.jpg)](https://yewanstar.github.io/ppt-image-hybrid-rebuild/)
 
-[English](docs/english.md) · [下载练习稿](https://raw.githubusercontent.com/yewanstar/ppt-image-hybrid-rebuild/main/examples/nanjing.pptx) · [题图](examples/reference.jpg) · [插画](examples/nanjing-print.png)
+[在线改这页 PPT](https://yewanstar.github.io/ppt-image-hybrid-rebuild/)　·　[下载改好的通知](https://raw.githubusercontent.com/yewanstar/ppt-image-hybrid-rebuild/main/examples/return-notice.pptx)　·　[看原图](examples/reference.jpg)　·　[用自己的截图](#用自己的参考图试一次)　·　[English](docs/english.md)
 
-# 从截图到可编辑 PPT
+# 从一张截图到可编辑的 PPT
 
-“明天提前十分钟走，帮我改下这页。”
+**PPT Image Hybrid Rebuild** 帮你把截图还原成一页可继续修改的 PPT。时间和站名可以分别选中，右半幅湖景可以整张替换。
 
-我想点中 **17:15** 就能改字，让松针、落日和帆船都留在原位。做 **PPT Image Hybrid Rebuild** 这套 Skill 时，我按下一次改稿的需要拆图。文字和线条用 PPT 原生对象，湖景保留整幅插画。
+“晚五分钟出发，打车过去，还是六点零五分见。”
 
-## 先试着改两个时间
+在[南京样稿](https://yewanstar.github.io/ppt-image-hybrid-rebuild/)里切换「原图」和「改稿」。出发从 **17:15** 变成 **17:20**，页眉换成「打车返程」，右下角写着「新街口站 20 口见」。约好的 **18:05** 留在原位。
+
+把会合地点换成「酒店大堂见」，下载 PPTX。打开文件再改一次橙色的时间，看看哪个文本框跟着变。
+
+[![在线改稿，17:20 从解放门打车返程，18:05 在新街口站 20 口见](docs/plates/live.jpg)](https://yewanstar.github.io/ppt-image-hybrid-rebuild/)
+
+## 用自己的参考图试一次
+
+在 Codex 项目里用 [Skills CLI](https://github.com/vercel-labs/skills) 安装（Node.js 22.20+）。也可以让能看图、写入 PPTX 的助手直接读仓库里的 [SKILL.md](SKILL.md)。
+
+```sh
+npx skills add yewanstar/ppt-image-hybrid-rebuild -a codex
+```
+
+附上题图和手边的素材，把下一次要改的地方说清楚。
+
+> 用 $ppt-image-hybrid-rebuild 把这张图还原为一页 16∶9 的 PPT。时间和站名分别做成文本框，湖景用一张独立图片，分隔线用原生形状。在选择窗格里按用途命名。保留原版，另存一页发给同伴的通知。改成 17:20 打车返程，18:05 在新街口站 20 口见。用 WPS 打开改稿，检查时间、站名和图文接缝。
+
+拿到文件后，在仓库根目录用 Python 3 查一下新时间和会合地点各在哪个文本框里。把文件路径换成你的改稿，就能检查自己的页面。
+
+```sh
+python3 scripts/check_text.py examples/return-notice.pptx --page 1 "17:20" "18:05" "新街口站 20 口见"
+```
+
+[查看示例文件和本地运行方法](studio/README.md)
+
+## 再试一次，这回两个时间都要改
 
 打开[两页练习稿](https://raw.githubusercontent.com/yewanstar/ppt-image-hybrid-rebuild/main/examples/nanjing.pptx)，复制第一页。选中橙色的「出发时刻」，把 **17:15** 改成 **17:05**。返程仍留 50 分钟，左下角的「到达时刻」该改成几点？
 
@@ -38,18 +64,6 @@
 打开[原尺寸题图](examples/reference.jpg)，从右边量出一个 **1080 × 1080** 的正方形。左边剩下 840 像素，正好放文字。在 16∶9 幻灯片上，把分界线放在页宽的 **43.75%** 处，右侧插画贴齐上下边缘。
 
 手边有[独立插画](examples/nanjing-print.png)就直接放进去。只有题图时，从右侧取这块正方形。左边用纯色背景重新排字，标题、出发时刻和到达时刻共用左侧的视觉对齐线。
-
-## 用自己的参考图试一次
-
-在 Codex 项目里用 [Skills CLI](https://github.com/vercel-labs/skills) 安装（Node.js 22.20+）。也可以让能看图、写入 PPTX 的助手直接读仓库里的 [SKILL.md](SKILL.md)。
-
-```sh
-npx skills add yewanstar/ppt-image-hybrid-rebuild -a codex
-```
-
-附上题图和手边的素材，把下一次要改的地方说清楚。
-
-> 用 $ppt-image-hybrid-rebuild 把这张图还原为一页 16∶9 的 PPT。时间和站名分别做成文本框，湖景用一张独立图片，分隔线用原生形状。在选择窗格里按用途命名。另存一份练习稿，再复制一页，把出发和到达时间各提前十分钟。用 WPS 查看两页，核对数字、断行和图文接缝。
 
 ## 换成一张业务流程图
 

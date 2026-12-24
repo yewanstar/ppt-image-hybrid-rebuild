@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>返程通知 · PPT 图片还原</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="jszip.min.js"></script>
+  <script defer src="notice.js"></script>
+</head>
+<body>
+<header>
+  <a class="signature" href="https://github.com/yewanstar/ppt-image-hybrid-rebuild"><span>Y</span> Yewanstar</a>
+  <nav><a href="https://github.com/yewanstar/ppt-image-hybrid-rebuild#用自己的参考图试一次">用自己的截图还原 PPT ↗</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>返程通知</h1>
+    <p id="context"></p>
+  </div>
+  <div class="spread">
+    <section aria-label="画面对照" class="view">
+      <div class="tabbar" role="group" aria-label="预览版本">
+        <button id="before" type="button" aria-pressed="false">原图</button>
+        <button id="after" type="button" aria-pressed="true">改稿</button>
+        <button type="button" id="outline" aria-pressed="false">显示文本框</button>
+      </div>
+      <div class="board">
+        <img id="original" src="reference.jpg" alt="南京案例原始题图，17:15 从解放门出发" hidden>
+        <div id="slide" aria-label="通知预览"></div>
+      </div>
+      <div class="caption">
+        <p id="delta"></p>
+      </div>
+    </section>
+    <form id="editor" novalidate>
+      <h2>行程</h2>
+      <div class="fields" id="primary"></div>
+      <details id="details"><summary>改标题或替换插画</summary>
+        <div class="fields" id="extra"></div>
+        <label class="upload">替换插画 <small>正方形 PNG，边长 ≤4096 像素，最多 8 MB</small>
+          <input type="file" accept="image/png" id="photo">
+        </label>
+        <button id="reset-art" type="button" hidden>恢复原插画</button>
+      </details>
+      <p class="status" id="status" role="status">正在读取原稿…</p>
+      <button class="download" type="submit" id="export" disabled>下载可编辑 PPTX <span>↓</span></button>
+      <button id="reset" type="button">恢复原图内容</button>
+    </form>
+  </div>
+</main>
+<footer><span>文字和插画只在本机处理。</span>
+<a href="https://github.com/yewanstar/ppt-image-hybrid-rebuild/blob/main/examples/ASSETS.md">素材说明 ↗</a></footer>
+</body></html>

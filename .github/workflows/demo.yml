@@ -1,0 +1,52 @@
+name: Publish Nanjing example
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/demo.yml
+      - 'studio/**'
+      - scripts/check_text.py
+      - examples/return-notice.pptx
+      - examples/nanjing.pptx
+      - examples/reference.jpg
+      - examples/nanjing-print.png
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Check the example and build the one-slide editor
+        run: |
+          python3 scripts/check_text.py examples/return-notice.pptx --page 1 "17:20" "18:05" "新街口站 20 口见"
+          cd studio
+          npm ci --ignore-scripts
+          npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: studio/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

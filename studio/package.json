@@ -1,0 +1,7 @@
+{
+  "name": "return-notice-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "python3 build.py"},
+  "dependencies": {"jszip": "3.10.1"}
+}

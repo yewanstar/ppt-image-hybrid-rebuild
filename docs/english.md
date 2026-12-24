@@ -1,12 +1,16 @@
-![An editable departure time beside a print of Xuanwu Lake](plates/cover.jpg)
+[![Select the departure time on the original slide](plates/cover.jpg)](https://yewanstar.github.io/ppt-image-hybrid-rebuild/)
 
 [简体中文](../README.md) · [Download the practice deck](https://raw.githubusercontent.com/yewanstar/ppt-image-hybrid-rebuild/main/examples/nanjing.pptx) · [Reference image](../examples/reference.jpg) · [Lake illustration](../examples/nanjing-print.png) · [SKILL.md](../SKILL.md)
 
 # Rebuild a slide for its next edit
 
-“Can we leave ten minutes earlier tomorrow?”
+[Edit the Nanjing slide](https://yewanstar.github.io/ppt-image-hybrid-rebuild/) · [Download the finished slide](https://raw.githubusercontent.com/yewanstar/ppt-image-hybrid-rebuild/main/examples/return-notice.pptx)
 
-I want to click **17:15**, type a new time and leave the sailboat and its reflection exactly where they are. That’s the idea behind **PPT Image Hybrid Rebuild**, an agent skill that turns a reference image into an editable slide.
+The group wants to leave five minutes later and take a taxi. Change **17:15** to **17:20**, keep the **18:05** meeting time and update the meeting point. Switch between 原图 and 改稿 to see what changed. The editor uses the reconstructed Nanjing slide. Download the PPTX, then edit the orange time in your presentation software.
+
+[![A revised taxi departure and the fixed meeting time](plates/live.jpg)](https://yewanstar.github.io/ppt-image-hybrid-rebuild/)
+
+The exercise below changes both times.
 
 ## Try the edit
 
