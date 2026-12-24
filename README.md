@@ -4,13 +4,15 @@
 
 # 把截图变成可编辑 PPT
 
-改一个数字，底下却露出旧字。挪走一个节点，箭头还停在原地。这个 Skill 从你**下一次要怎么改**出发，决定哪些部分重建为原生对象，哪些插画可以完整保留。
+给助手一张参考图，告诉它下次还要改哪些地方。它会把标题、数字、流程节点和箭头重建成可编辑的 PPT 对象，保留复杂插画，另存为 PPTX。
+
+拿到文件后，试着**改个标题**，看看底下会不会露出旧字。再**挪个节点**，看看箭头还指不指得准。
 
 ![业务流程页还原预览，文字、流程模块和两侧人物插画共存](examples/images/用户端_还原预览.png)
 
-[**1 页 · 71 个含文字的形状 · 27 个图片对象**](examples/object-structure.json)
+[放大看原图](examples/images/用户端_还原预览.png) · [查看对象统计](examples/object-structure.json)
 
-上图是既有还原稿的预览。人物和复杂插画按素材保留，标题、业务文字和流程结构按编辑需要重建。统计来自历史文件的静态检查，公开仓库提供预览和方法，原项目 PPT 不随附。
+这页历史还原稿里有 **71 个含文字的形状、27 个图片对象**。标题和步骤名称可以修改，两侧人物插画保留为图片。公开版附[拆解思路](examples/README.md)和原稿静态统计，不含原项目 PPT。
 
 ## 哪些地方可以改
 
@@ -23,7 +25,7 @@
 
 ## 开始使用
 
-用 [Skills CLI](https://github.com/vercel-labs/skills)（Node.js 22.20+）安装，或将完整目录交给能看图、能生成 PPTX 的助手读取。
+在 Codex 项目目录里运行下面的 [Skills CLI](https://github.com/vercel-labs/skills) 命令（Node.js 22.20+）。其他助手可以直接读完整仓库里的 [SKILL.md](SKILL.md)，再按示例描述任务。制作时需要助手能看图、能写入 PPTX 文件。
 
 ```sh
 npx skills add yewanstar/ppt-image-hybrid-rebuild -a codex
@@ -35,7 +37,7 @@ npx skills add yewanstar/ppt-image-hybrid-rebuild -a codex
 请使用 $ppt-image-hybrid-rebuild
 把这张图还原为一页可编辑 PPT。
 标题、数字、节点和箭头需要分别可改。
-保留两侧人物插画，不铺整页截图。
+保留复杂插画，不铺整页截图。
 请另存新稿，在副本上改标题、移节点。
 交付时说明实际能改的范围，以及做过哪些检查。
 ```

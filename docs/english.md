@@ -1,18 +1,18 @@
 ![PPT Image Hybrid Rebuild](cover.png)
 
-[简体中文](../README.md) · [Object counts](../examples/object-structure.json) · [Agent instructions](../SKILL.md)
+[简体中文](../README.md) · [Object counts](../examples/object-structure.json) · [Agent instructions (ZH)](../SKILL.md)
 
 # Rebuild a slide for its next edit
 
-If you need to change a number next week, it belongs in a text box. If you need to move a process step, its label, container and arrows need clear boundaries. Keep detailed artwork intact when its individual parts will stay together.
+Use a reference image to rebuild a slide as an editable PPTX. Your agent recreates labels, numbers and process steps as native objects while keeping detailed illustrations intact. Try renaming a step and moving it to see how well the slide holds up.
 
 ![A reconstructed process slide with figures on both sides](../examples/images/用户端_还原预览.png)
 
-The original slide contained **71 shapes with text and 27 picture objects**. These are historical file counts. This repository includes the preview and the counts, with no source deck or claim of a new native layout test.
+The reconstructed slide contained **71 shapes with text and 27 picture objects**. The [original count](../examples/object-structure.json) describes the file structure. The source deck is private, so the example includes a preview and an editing checklist.
 
 ## Try one slide
 
-The [Skills CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20+.
+For Codex, run this in your project with [Skills CLI](https://github.com/vercel-labs/skills) (Node.js 22.20+). Other agents can read [SKILL.md](../SKILL.md) from a full checkout.
 
 ```sh
 npx skills add yewanstar/ppt-image-hybrid-rebuild -a codex
@@ -28,7 +28,7 @@ Attach a reference image and any required template to an agent that can view ima
 - Move a node. Check the arrow endpoints and the neighboring labels.
 - If the chart data must change, specify that before reconstruction and test a data point.
 
-The [editing guide](../references/editable-boundary.md), [QA checklist](../references/qa-checklist.md) and [worked example](../examples/README.md) are in Chinese. The workflow uses WPS on a copy for native layout checks. If WPS is unavailable, report that step as unverified. For raw product notes, start with [Client PPT Workflow](https://github.com/yewanstar/client-ppt-workflow).
+The [editing guide](../references/editable-boundary.md), [QA checklist](../references/qa-checklist.md), [worked example](../examples/README.md) and [environment notes](../PORTABILITY.md) are in Chinese. The workflow uses WPS on a copy for native layout checks. If WPS is unavailable, report that step as unverified. For raw product notes, start with [Client PPT Workflow](https://github.com/yewanstar/client-ppt-workflow).
 
 ---
 
